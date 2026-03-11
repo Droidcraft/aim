@@ -7,15 +7,11 @@ DEFAULT_MSG_TEMPLATE = 'This functionality will be removed in'
 
 
 def python_version_deprecation_check():
-    import sys
+    """Check for deprecated Python versions.
 
-    version_info = sys.version_info
-    if version_info.major == 3 and version_info.minor == 7:
-        deprecation_warning(
-            remove_version='3.30',
-            msg='Python 3.7 has reached EOL. Aim support for Python 3.7 is deprecated!',
-            remove_msg_template='Python 3.7 support will be dropped in',
-        )
+    Note: Python 3.7 and 3.8 support has been dropped. This package requires Python 3.9+.
+    """
+    pass
 
 
 def deprecation_warning(*, remove_version: str, msg: str, remove_msg_template: str = DEFAULT_MSG_TEMPLATE):

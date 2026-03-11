@@ -1,5 +1,4 @@
 import ast
-import sys
 
 from typing import Any, List, Tuple
 
@@ -10,15 +9,10 @@ class Unknown(ast.AST):
 
 Unknown = Unknown()  # create a single instance of <unknown> value node
 
-if sys.version_info.minor < 9:
-    import astunparse
 
-    def unparse(*args, **kwargs):
-        return astunparse.unparse(*args, **kwargs)
-else:
-
-    def unparse(*args, **kwargs):
-        return ast.unparse(*args, **kwargs)
+def unparse(*args, **kwargs):
+    """Wrapper for ast.unparse (available in Python 3.9+)."""
+    return ast.unparse(*args, **kwargs)
 
 
 class QueryExpressionTransformer(ast.NodeTransformer):

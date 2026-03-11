@@ -1,2 +1,114 @@
 [build-system]
-requires = ["setuptools", "cython == 3.0.10", "aimrocks == 0.5.*"]
+requires = [
+    "aimrocks",
+    "setuptools>=61.0",
+    "cython>=3.0.12",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aim"
+dynamic = ["version"]
+description = "A super-easy way to record, search and compare AI experiments."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "aimrocks>=0.6.0",
+    "aimrecords==0.0.7",
+    "cachetools>=4.0.0",
+    "click>=7.0",
+    "cryptography>=3.0",
+    "filelock>=3.3.0,<4",
+    "numpy>=1.12.0,<3",
+    "psutil>=5.6.7",
+    "RestrictedPython>=5.1",
+    "tqdm>=4.20.0",
+    "aiofiles>=0.5.0",
+    "alembic>=1.5.0,<2",
+    "fastapi>=0.69.0,<1",
+    "jinja2>=2.10.0,<4",
+    "pytz>=2019.1",
+    "SQLAlchemy>=1.4.1",
+    "uvicorn>=0.12.0,<1",
+    "Pillow>=8.0.0",
+    "packaging>=15.0",
+    "python-dateutil",
+    "requests",
+    "watchdog",
+    "websockets",
+    "boto3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov>=2.12.1",
+    "ruff>=0.9.2",
+    "parameterized>=0.8.1",
+]
+ui = [
+    "aim-ui>=3.29.0",
+]
+
+[project.scripts]
+aim = "aim.cli.cli:cli_entry_point"
+aim-watcher = "aim.cli.watcher_cli:cli_entry_point"
+
+[tool.setuptools.dynamic]
+version = {file = "aim/VERSION"}
+
+[tool.setuptools.packages.find]
+exclude = ["tests", "tests.*", "performance_tests", "performance_tests.*"]
+
+[tool.setuptools.package-data]
+aim = [
+    "VERSION",
+    "web/migrations/**/*",
+    "storage/migrations/**/*",
+    "ext/notifier/**/*",
+]
+
+# Ruff configuration (merged from ruff.toml)
+[tool.ruff]
+line-length = 120
+exclude = [
+    "migrations",
+    "aim_ui_core.py",
+]
+
+[tool.ruff.lint]
+extend-select = [
+    "I",
+    "PGH004",
+    "RUF100",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+
+[tool.ruff.lint.isort]
+no-lines-before = ["future", "standard-library", "first-party"]
+lines-between-types = 1
+lines-after-imports = 2
+
+[tool.ruff.lint.isort.sections]
+"aim" = ["aim"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+
